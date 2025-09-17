@@ -7,8 +7,15 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Middleware
+// CORS middleware
 app.use(cors({
-  origin: 'https://ai-path-carrer-generator.vercel.app'
+  origin: [
+    'https://ai-path-carrer-generator.vercel.app', // your frontend
+    'http://localhost:8080', // allow local dev frontend
+  ],
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: true,
 }));
 app.use(express.json());
 
